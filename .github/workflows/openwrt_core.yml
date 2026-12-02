@@ -3,7 +3,6 @@ name: sync openwrt_core
 on:
   workflow_dispatch:
   repository_dispatch:
-    types: [sync]
 
 permissions:
   contents: write
