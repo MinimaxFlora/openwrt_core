@@ -46,7 +46,6 @@ jobs:
             [ -f "$d/packages.adb" ] || { echo "::error::$d/packages.adb missing"; exit 1; }
           done
           cp -a pages/favicon.ico site/favicon.ico
-          printf 'kmods.tatalvpai.vip\n' > site/CNAME
           : > site/.nojekyll
 
       - name: Generate listing pages

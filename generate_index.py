@@ -97,15 +97,20 @@ README_BLOCK = """			<div class="readme">
 				<br>
 				<h2>ZeroWrt kmods 源</h2>
 				<hr />
-				<br>这个源由 ZeroWrt 的构建产物自动同步，按内核版本分目录，地址形如：<br><br>
+				<br>1. 换成自建 kmods 源（固件已自动写入，手动添加时执行）：<br><br>
 				<div class="well code">
-					<font color="#dd4a68">https://kmod.tatalvpai.vip/25.12/targets/x86/64/</font>&lt;内核版本&gt;~&lt;vermagic&gt;/packages.adb
+					<font color="#dd4a68">sed</font> -i <font color="#690">'/targets/d'</font> <font color="#e90">/etc/apk/repositories.d/distfeeds.list</font><br><br>
+					<font color="#dd4a68">echo</font> <font color="#690">"</font>https://kmod.tatalvpai.vip/25.12/targets/x86/64/$(grep kernel /etc/apk/world | awk -F= '{print $2}')/packages.adb<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/apk/repositories.d/distfeeds.list</font>
 				</div>
-				<br>固件里的 <font color="#dd4a68">zzz-default-settings</font> 会自动把这条源写进
-				<font color="#690">/etc/apk/repositories.d/distfeeds.list</font>，公钥已内置在
-				<font color="#690">/etc/apk/keys/public-key.pem</font>，路由器上直接
-				<font color="#dd4a68">apk update</font> 即可。<br><br>
-				<br>每次 ZeroWrt 构建完成后，这里会按内核版本列出新目录。<br><br><br>
+				<br>2. 添加插件源：<br><br>
+				<div class="well code">
+					<font color="#dd4a68">echo</font> <font color="#690">"</font>https://opkg.tatalvpai.vip/openwrt-25.12/$(cat /etc/apk/arch)/packages.adb<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/apk/repositories.d/distfeeds.list</font>
+				</div>
+				<br>3. 更新软件源：<br><br>
+				<div class="well code">
+					<font color="#dd4a68">apk</font> update
+				</div>
+				<br>公钥已内置在 <font color="#690">/etc/apk/keys/public-key.pem</font>，无需手动导入。<br><br>
 			</div>"""
 
 FOOTER = """	<footer>
