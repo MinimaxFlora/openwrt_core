@@ -95,39 +95,17 @@ EXTRA_CSS = """
 
 README_BLOCK = """			<div class="readme">
 				<br>
-				<h2>OpenWrt 25.12 额外软件包</h2>
+				<h2>ZeroWrt kmods 源</h2>
 				<hr />
-				<br>1. 添加 apk 公钥：<br><br>
+				<br>这个源由 ZeroWrt 的构建产物自动同步，按内核版本分目录，地址形如：<br><br>
 				<div class="well code">
-					<font color="#dd4a68">wget</font> <font color="#e90">https://opkg.tatalvpai.vip/key-build.pem</font><br><br>
-					<font color="#dd4a68">mv</font> <font color="#690">key-build.pem</font> /etc/apk/keys
+					<font color="#dd4a68">https://kmods.tatalvpai.vip/25.12/targets/x86/64/</font>&lt;内核版本&gt;~&lt;vermagic&gt;/packages.adb
 				</div>
-				<br>2. 添加 apk 软件源：<br><br>
-				<div class="well code">
-					<font color="#dd4a68">echo</font> <font color="#690">"</font>https://opkg.tatalvpai.vip/openwrt-25.12/$(cat /etc/apk/arch)/packages.adb<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/apk/repositories.d/customfeeds.list</font>
-				</div>
-				<br>3. 更新 apk 软件源：<br><br>
-				<div class="well code">
-					<font color="#dd4a68">apk</font> update
-				</div>
-				<br>4. 现在可以在 LuCI 里搜索并安装软件包，首次安装完成后需要<font color="#dd4a68">重启</font>一次。<br><br><br>
-
-				<h2>OpenWrt 24.10 额外软件包</h2>
-				<hr />
-				<br>1. 添加 opkg 公钥：<br><br>
-				<div class="well code">
-					<font color="#dd4a68">wget</font> <font color="#e90">https://opkg.tatalvpai.vip/key-build.pub</font><br><br>
-					<font color="#dd4a68">opkg-key</font> <font color="#690">add</font> key-build.pub
-				</div>
-				<br>2. 添加 opkg 软件源：<br><br>
-				<div class="well code">
-					<font color="#dd4a68">echo</font> <font color="#690">"</font>src/gz openwrt_extras https://opkg.tatalvpai.vip/openwrt-24.10/$(. /etc/openwrt_release ; echo $DISTRIB_ARCH)<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/opkg/customfeeds.conf</font>
-				</div>
-				<br>3. 更新 opkg 软件源：<br><br>
-				<div class="well code">
-					<font color="#dd4a68">opkg</font> update
-				</div>
-				<br>4. 现在可以在 LuCI 里搜索并安装软件包，首次安装完成后需要<font color="#dd4a68">重启</font>一次。<br><br><br>
+				<br>固件里的 <font color="#dd4a68">zzz-default-settings</font> 会自动把这条源写进
+				<font color="#690">/etc/apk/repositories.d/distfeeds.list</font>，公钥已内置在
+				<font color="#690">/etc/apk/keys/public-key.pem</font>，路由器上直接
+				<font color="#dd4a68">apk update</font> 即可。<br><br>
+				<br>每次 ZeroWrt 构建完成后，这里会按内核版本列出新目录。<br><br><br>
 			</div>"""
 
 FOOTER = """	<footer>
@@ -168,9 +146,9 @@ def page(dir_path, url_path, site_root):
     dirs.sort(key=str.lower)
     files.sort(key=str.lower)
 
-    title = os.path.basename(dir_path) or "kmod.tatalvpai.vip"
+    title = os.path.basename(dir_path) or "kmods.tatalvpai.vip"
     if dir_path == site_root:
-        title = "kmod.tatalvpai.vip"
+        title = "kmods.tatalvpai.vip"
 
     # breadcrumbs: /openwrt-24.10/x86_64/
     crumbs = [("", "/")]
@@ -334,7 +312,7 @@ def page(dir_path, url_path, site_root):
         "extra": EXTRA_CSS,
         "crumbs": crumb_html,
         "footer": FOOTER,
-        "readme": "",
+        "readme": README_BLOCK if dir_path == site_root else "",
         "ndirs": len(dirs),
         "dirword": "y" if len(dirs) == 1 else "ies",
         "nfiles": len(files),
