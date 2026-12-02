@@ -99,7 +99,7 @@ README_BLOCK = """			<div class="readme">
 				<hr />
 				<br>这个源由 ZeroWrt 的构建产物自动同步，按内核版本分目录，地址形如：<br><br>
 				<div class="well code">
-					<font color="#dd4a68">https://kmods.tatalvpai.vip/25.12/targets/x86/64/</font>&lt;内核版本&gt;~&lt;vermagic&gt;/packages.adb
+					<font color="#dd4a68">https://kmod.tatalvpai.vip/25.12/targets/x86/64/</font>&lt;内核版本&gt;~&lt;vermagic&gt;/packages.adb
 				</div>
 				<br>固件里的 <font color="#dd4a68">zzz-default-settings</font> 会自动把这条源写进
 				<font color="#690">/etc/apk/repositories.d/distfeeds.list</font>，公钥已内置在
@@ -146,9 +146,9 @@ def page(dir_path, url_path, site_root):
     dirs.sort(key=str.lower)
     files.sort(key=str.lower)
 
-    title = os.path.basename(dir_path) or "kmods.tatalvpai.vip"
+    title = os.path.basename(dir_path) or "kmod.tatalvpai.vip"
     if dir_path == site_root:
-        title = "kmods.tatalvpai.vip"
+        title = "kmod.tatalvpai.vip"
 
     # breadcrumbs: /openwrt-24.10/x86_64/
     crumbs = [("", "/")]
