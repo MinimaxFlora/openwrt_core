@@ -1,0 +1,3 @@
+# Downloaded archives stay out of git; the release remains the source.
+*.tar.gz
+__pycache__/

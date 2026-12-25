@@ -1,0 +1,65 @@
+<p align="center">
+  <img src="assets/banner.jpg" alt="openwrt_core" width="100%">
+</p>
+
+<p align="center">
+  ZeroWrt 签名内核模块源，服务地址 https://kmod.tatalvpai.vip/
+</p>
+
+<p align="center">
+  <a href="https://github.com/MinimaxFlora/openwrt_core/actions/workflows/sync.yml"><img src="https://github.com/MinimaxFlora/openwrt_core/actions/workflows/sync.yml/badge.svg" alt="Sync"></a>
+  <a href="https://github.com/MinimaxFlora/openwrt_core/actions/workflows/qc.yml"><img src="https://github.com/MinimaxFlora/openwrt_core/actions/workflows/qc.yml/badge.svg" alt="QC"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/MinimaxFlora/openwrt_core" alt="License"></a>
+</p>
+
+<p align="center">
+  简体中文 · <a href="README_zh_TW.md">繁體中文</a> · <a href="README.md">English</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
+</p>
+
+## 关于
+
+本仓库发布 ZeroWrt x86_64 固件的签名 apk 内核模块（kmod）源，固件由
+[MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
+编译。源里每个文件夹对应一个精确内核版本（`7.4~<vermagic>-r1`），只有
+vermagic hash 与固件内核完全一致才能安装。旧内核文件夹会保留，旧固件的
+路由器仍可使用。
+
+## 工作方式
+
+1. OpenWrt-Action 的固件编译在内核 vermagic 变化时签名 kmod 索引，并把
+   `x86_64-7.4-<vermagic>-r1.tar.gz` 上传到它固定的 `kmod-snapshot`
+   release。
+2. 本仓库的 **Sync kmod feed** 工作流（每小时、推送 `main` 时或手动）
+   下载该压缩包、校验后把版本文件夹累积到 `kmod` 分支，并生成公钥与
+   目录列表站点。
+3. GitHub Pages 把 `kmod` 分支发布到 https://kmod.tatalvpai.vip/。
+
+OTA 更新索引在 OpenWrt-Action 仓库（https://api.tatalvpai.vip/）；
+一个仓库一个 Pages 站点，两个域名互不影响。
+
+## 使用方法
+
+```sh
+wget https://kmod.tatalvpai.vip/key-build.pem
+mv key-build.pem /etc/apk/keys
+echo "https://kmod.tatalvpai.vip/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+apk update
+```
+
+ZeroWrt 固件首启已预置公钥和源地址，只有其他 OpenWrt 固件才需要手动添加。
+
+## 开发
+
+```sh
+bash tests/run.sh
+shellcheck scripts/*.sh tests/*.sh
+shfmt -i 4 -d scripts tests
+actionlint
+yamllint .github/ .yamllint.yml
+```
+
+详见 [docs/README.md](docs/README.md) 与 [AGENTS.md](AGENTS.md)。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
