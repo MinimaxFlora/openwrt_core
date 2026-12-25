@@ -66,12 +66,13 @@ fi
 rm -rf "${site:?}/${version:?}"
 cp -a "$work/extract/$version" "$site/"
 cp "$repo_root/.github/keys/key-build.pem" "$site/"
-cp "$repo_root/.github/pages/browse.css" "$repo_root/.github/pages/browse.js" \
-    "$repo_root/.github/pages/favicon.ico" "$site/"
+# Listing CSS/JS are inlined into index.html; drop stale copies.
+rm -f "$site/browse.css" "$site/browse.js"
+cp "$repo_root/.github/pages/favicon.ico" "$site/"
 printf '%s\n' "$domain" >"$site/CNAME"
 # Asset mtimes would otherwise change the listing on every poll.
 touch -r "$site/$version/packages.adb" "$site/key-build.pem" \
-    "$site/browse.css" "$site/browse.js" "$site/favicon.ico"
+    "$site/favicon.ico"
 : >"$site/.nojekyll"
 python3 "$repo_root/.github/pages/make_index.py" "$site" "$domain" kmod
 

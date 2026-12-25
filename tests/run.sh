@@ -94,6 +94,11 @@ FAKE
     grep -qx "7.4~abc123-r1/packages.adb" "$tmp_dir/tree" || return 1
     grep -qx "key-build.pem" "$tmp_dir/tree" || return 1
     grep -qx "index.html" "$tmp_dir/tree" || return 1
+    grep -qx "favicon.ico" "$tmp_dir/tree" || return 1
+    ! grep -qx "browse.css" "$tmp_dir/tree" || return 1
+    ! grep -qx "browse.js" "$tmp_dir/tree" || return 1
+    ! git --git-dir="$bare" show kmod:index.html | grep -Fq 'href="browse.css"' || return 1
+    ! git --git-dir="$bare" show kmod:index.html | grep -Fq 'href="browse.js"' || return 1
     [[ "$(git --git-dir="$bare" show kmod:CNAME)" == "kmod.tatalvpai.vip" ]] || return 1
     git --git-dir="$bare" show kmod:index.html | grep -q "kmod.tatalvpai.vip/key-build.pem" || return 1
     : >"$out"
@@ -109,6 +114,33 @@ FAKE
 }
 check "sync publishes, is idempotent, and tolerates a missing release" sync_fixture
 
+pages_index_fixture() {
+    local site="$tmp_dir/pages-site"
+    mkdir -p "$site/7.4~abc123-r1"
+    echo signed-index >"$site/7.4~abc123-r1/packages.adb"
+    echo pem >"$site/key-build.pem"
+    echo css >"$site/browse.css"
+    echo js >"$site/browse.js"
+    : >"$site/.nojekyll"
+    echo kmod.tatalvpai.vip >"$site/CNAME"
+    echo ico >"$site/favicon.ico"
+    python3 .github/pages/make_index.py "$site" kmod.tatalvpai.vip kmod \
+        >/dev/null || return 1
+    grep -Fq 'href="key-build.pem"' "$site/index.html" || return 1
+    grep -Fq 'href="7.4~abc123-r1/"' "$site/index.html" || return 1
+    ! grep -Fq 'href="browse.css"' "$site/index.html" || return 1
+    ! grep -Fq 'href="browse.js"' "$site/index.html" || return 1
+    ! grep -Fq 'href=".nojekyll"' "$site/index.html" || return 1
+    ! grep -Fq 'href="CNAME"' "$site/index.html" || return 1
+    ! grep -Fq 'href="favicon.ico"' "$site/index.html" || return 1
+    grep -Fq '<style>' "$site/index.html" || return 1
+    grep -Fq '<script>' "$site/index.html" || return 1
+    grep -Fq 'href="/favicon.ico"' "$site/index.html"
+}
+check "pages index hides listing assets but inlines css and js" pages_index_fixture
+check "sync does not copy listing css" not_contains scripts/sync-kmod.sh "pages/browse.css"
+check "sync does not copy listing js" not_contains scripts/sync-kmod.sh "pages/browse.js"
+check "sync drops stale listing assets" contains scripts/sync-kmod.sh "rm -f \"\$site/browse.css\" \"\$site/browse.js\""
 check "sync downloads from kmod-snapshot" contains scripts/sync-kmod.sh "kmod-snapshot"
 check "sync source is OpenWrt-Action" contains scripts/sync-kmod.sh "MinimaxFlora/OpenWrt-Action"
 check "feed domain is fixed" contains scripts/sync-kmod.sh "kmod.tatalvpai.vip"
