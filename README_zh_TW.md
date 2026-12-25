@@ -29,7 +29,8 @@ vermagic hash 與韌體核心完全一致才能安裝。舊核心資料夾會保
 1. OpenWrt-Action 的韌體編譯在核心 vermagic 變化時簽名 kmod 索引，並把
    `x86_64-7.4-<vermagic>-r1.tar.gz` 上傳到它固定的 `kmod-snapshot`
    release。
-2. 本儲存庫的 **Sync kmod feed** 工作流程（每小時、推送 `main` 時或手動）
+2. 本儲存庫的 **Sync kmod feed** 工作流程（OpenWrt-Action 發布後立即
+   dispatch 觸發、每小時兜底、推送 `main` 時或手動）
    下載該壓縮包、驗證後把版本資料夾累積到 `kmod` 分支，並生成公鑰與
    目錄列表網站。
 3. GitHub Pages 把 `kmod` 分支發布到 https://kmod.tatalvpai.vip/。

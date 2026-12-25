@@ -6,7 +6,7 @@ build firmware or sign packages.
 
 | Path | Purpose |
 | --- | --- |
-| `.github/workflows/sync.yml` | Hourly/push/manual sync from the OpenWrt-Action `kmod-snapshot` release; deploys Pages when changed. |
+| `.github/workflows/sync.yml` | Dispatch/hourly/push/manual sync from the OpenWrt-Action `kmod-snapshot` release; deploys Pages when changed. |
 | `.github/workflows/qc.yml` | Lint and tests on push/PR; never publishes. |
 | `scripts/sync-kmod.sh` | Download, validate, accumulate on the `kmod` branch, push. |
 | `scripts/extract-kmod.py` | Archive validation and safe extraction. |

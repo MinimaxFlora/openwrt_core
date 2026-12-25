@@ -31,8 +31,9 @@
 1. OpenWrt-Action のファームウェアビルドは、カーネルの vermagic が変わるたびに
    kmod インデックスへ署名し、`x86_64-7.4-<vermagic>-r1.tar.gz` を固定の
    `kmod-snapshot` リリースへアップロードします。
-2. このリポジトリの **Sync kmod feed** ワークフロー（毎時、`main` へのプッシュ時、
-   または手動）がそのアーカイブをダウンロードして検証し、バージョンフォルダーを
+2. このリポジトリの **Sync kmod feed** ワークフロー（OpenWrt-Action の
+   公開直後に dispatch で起動、毎時のフォールバック、`main` への
+   プッシュ時、または手動）がそのアーカイブをダウンロードして検証し、バージョンフォルダーを
    `kmod` ブランチへ蓄積して、公開鍵とディレクトリ一覧サイトを生成します。
 3. GitHub Pages が `kmod` ブランチを https://kmod.tatalvpai.vip/ で配信します。
 

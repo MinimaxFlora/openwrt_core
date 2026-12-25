@@ -29,7 +29,8 @@ vermagic hash 与固件内核完全一致才能安装。旧内核文件夹会保
 1. OpenWrt-Action 的固件编译在内核 vermagic 变化时签名 kmod 索引，并把
    `x86_64-7.4-<vermagic>-r1.tar.gz` 上传到它固定的 `kmod-snapshot`
    release。
-2. 本仓库的 **Sync kmod feed** 工作流（每小时、推送 `main` 时或手动）
+2. 本仓库的 **Sync kmod feed** 工作流（OpenWrt-Action 发布后立即
+   dispatch 触发、每小时兜底、推送 `main` 时或手动）
    下载该压缩包、校验后把版本文件夹累积到 `kmod` 分支，并生成公钥与
    目录列表站点。
 3. GitHub Pages 把 `kmod` 分支发布到 https://kmod.tatalvpai.vip/。

@@ -31,7 +31,8 @@ older firmware keep working.
 1. A firmware build in OpenWrt-Action signs the kmod index and uploads
    `x86_64-7.4-<vermagic>-r1.tar.gz` to its fixed `kmod-snapshot`
    release whenever the kernel vermagic changes.
-2. The **Sync kmod feed** workflow here (hourly, on push to `main`, or
+2. The **Sync kmod feed** workflow here (dispatched by OpenWrt-Action
+   right after publishing, hourly as fallback, on push to `main`, or
    manually) downloads that archive, validates it, and accumulates the
    version folder on the `kmod` branch with the public key and a
    directory-listing site.

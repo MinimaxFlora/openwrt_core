@@ -113,6 +113,7 @@ check "sync downloads from kmod-snapshot" contains scripts/sync-kmod.sh "kmod-sn
 check "sync source is OpenWrt-Action" contains scripts/sync-kmod.sh "MinimaxFlora/OpenWrt-Action"
 check "feed domain is fixed" contains scripts/sync-kmod.sh "kmod.tatalvpai.vip"
 check "workflow polls hourly" contains .github/workflows/sync.yml "17 * * * *"
+check "workflow listens for sync dispatch" contains .github/workflows/sync.yml "types: [sync]"
 check "workflow deploys the kmod branch" contains .github/workflows/sync.yml "ref: kmod"
 check "no api site in this repository" not_contains .github/workflows/sync.yml "api.tatalvpai.vip"
 check "feed key exists" test -s .github/keys/key-build.pem

@@ -30,8 +30,8 @@
 1. OpenWrt-Action의 펌웨어 빌드는 커널 vermagic이 바뀔 때마다 kmod
    인덱스에 서명하고 `x86_64-7.4-<vermagic>-r1.tar.gz`를 고정된
    `kmod-snapshot` 릴리스에 업로드합니다.
-2. 이 저장소의 **Sync kmod feed** 워크플로(매시간, `main` 푸시 시 또는
-   수동)가 해당 아카이브를 다운로드해 검증하고, 버전 폴더를 `kmod`
+2. 이 저장소의 **Sync kmod feed** 워크플로(OpenWrt-Action 게시 직후
+   dispatch로 실행, 매시간 폴백, `main` 푸시 시 또는 수동)가 해당 아카이브를 다운로드해 검증하고, 버전 폴더를 `kmod`
    브랜치에 누적하며 공개 키와 디렉터리 목록 사이트를 생성합니다.
 3. GitHub Pages가 `kmod` 브랜치를 https://kmod.tatalvpai.vip/ 에서
    제공합니다.
