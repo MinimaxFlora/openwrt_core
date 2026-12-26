@@ -1,0 +1,71 @@
+# Downloads the kmod-snapshot archive and serves it as the kmod feed.
+name: Sync kmod feed
+
+on:
+  workflow_dispatch:
+  # OpenWrt-Action dispatches this right after publishing kmod-snapshot.
+  repository_dispatch:
+    types: [sync]
+  push:
+    branches: [main]
+  schedule:
+    # Fallback if a dispatch is missed or its token is missing.
+    - cron: "17 * * * *"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-kmod
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync kmod-snapshot into the feed branch
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+      published: ${{ steps.sync.outputs.published }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Sync kmod feed
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/sync-kmod.sh
+
+  deploy:
+    name: Deploy kmod feed to Pages
+    needs: sync
+    # Unchanged polls must not redeploy the same site.
+    if: >-
+      needs.sync.outputs.published == 'true' &&
+      (needs.sync.outputs.changed == 'true' ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'repository_dispatch')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: kmod
+
+      # Enablement lets the first sync create the Pages site.
+      - uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
