@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate Caddy-style directory listing pages for the static feed site.
 
-GitHub Pages has no directory browse, so every directory gets an index.html that
+Static hosting has no directory browse, so every directory gets an index.html that
 reproduces the markup/CSS of Caddy's file server browser
 (caddyserver/caddy: modules/caddyhttp/fileserver/browse.html), minus the parts
 that need a server (sort/limit/offset query handling).
@@ -125,10 +125,11 @@ def readme_block(domain, kind):
 
 def footer(kind):
     repo = "openwrt_core" if kind == "kmod" else "OpenWrt-Action"
+    host = "Cloudflare Pages" if kind == "kmod" else "GitHub Pages"
     return """	<footer>
 		<a rel="noopener noreferrer" href="https://github.com/MinimaxFlora/%s" target="_blank">GitHub</a> |
-		Served by GitHub Pages
-	</footer>""" % repo
+		Served by %s
+	</footer>""" % (repo, host)
 
 
 def human_size(n):

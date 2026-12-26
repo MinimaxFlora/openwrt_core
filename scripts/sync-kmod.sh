@@ -22,7 +22,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 # A missing release means no firmware build published kmods yet; that is
-# a wait state, not a failure worth turning the schedule red hourly.
+# a wait state, not a failure worth turning the workflow red.
 if ! output="$(gh api --silent "repos/$source_repo/releases/tags/$release_tag" 2>&1)"; then
     if grep -q "404" <<<"$output"; then
         echo "::notice::$source_repo has no $release_tag release yet; nothing to sync"
@@ -70,7 +70,7 @@ cp "$repo_root/.github/keys/key-build.pem" "$site/"
 rm -f "$site/browse.css" "$site/browse.js"
 cp "$repo_root/.github/pages/favicon.ico" "$site/"
 printf '%s\n' "$domain" >"$site/CNAME"
-# Asset mtimes would otherwise change the listing on every poll.
+# Asset mtimes would otherwise change the listing on every sync.
 touch -r "$site/$version/packages.adb" "$site/key-build.pem" \
     "$site/favicon.ico"
 : >"$site/.nojekyll"

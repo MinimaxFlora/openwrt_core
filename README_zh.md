@@ -30,13 +30,13 @@ vermagic hash 与固件内核完全一致才能安装。旧内核文件夹会保
    `x86_64-7.4-<vermagic>-r1.tar.gz` 上传到它固定的 `kmod-snapshot`
    release。
 2. 本仓库的 **Sync kmod feed** 工作流（OpenWrt-Action 发布后立即
-   dispatch 触发、每小时兜底、推送 `main` 时或手动）
+   dispatch 触发，或手动触发）
    下载该压缩包、校验后把版本文件夹累积到 `kmod` 分支，并生成公钥与
    目录列表站点。
-3. GitHub Pages 把 `kmod` 分支发布到 https://kmod.tatalvpai.vip/。
+3. Cloudflare Pages 把 `kmod` 分支发布到 https://kmod.tatalvpai.vip/。
 
 OTA 更新索引在 OpenWrt-Action 仓库（https://api.tatalvpai.vip/）；
-一个仓库一个 Pages 站点，两个域名互不影响。
+两个站点分开托管，两个域名互不影响。
 
 ## 使用方法
 

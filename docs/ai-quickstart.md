@@ -6,7 +6,7 @@ build firmware or sign packages.
 
 | Path | Purpose |
 | --- | --- |
-| `.github/workflows/sync.yml` | Dispatch/hourly/push/manual sync from the OpenWrt-Action `kmod-snapshot` release; deploys Pages when changed. |
+| `.github/workflows/sync.yml` | Dispatch/manual sync from the OpenWrt-Action `kmod-snapshot` release; deploys to Cloudflare Pages when changed. |
 | `.github/workflows/qc.yml` | Lint and tests on push/PR; never publishes. |
 | `scripts/sync-kmod.sh` | Download, validate, accumulate on the `kmod` branch, push. |
 | `scripts/extract-kmod.py` | Archive validation and safe extraction. |
@@ -15,6 +15,6 @@ build firmware or sign packages.
 | `tests/run.sh` | Fixture tests: extract, sync, idempotency, missing release. |
 
 Branches: `main` holds the sync machinery; `kmod` holds the
-accumulated feed site and is what GitHub Pages deploys. The OTA API
-site (api.tatalvpai.vip) belongs to OpenWrt-Action — one Pages site
-per repository.
+accumulated feed site and is what Cloudflare Pages deploys. The OTA
+API site (api.tatalvpai.vip) belongs to OpenWrt-Action; the two
+sites are hosted separately.

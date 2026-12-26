@@ -32,13 +32,12 @@
    kmod インデックスへ署名し、`x86_64-7.4-<vermagic>-r1.tar.gz` を固定の
    `kmod-snapshot` リリースへアップロードします。
 2. このリポジトリの **Sync kmod feed** ワークフロー（OpenWrt-Action の
-   公開直後に dispatch で起動、毎時のフォールバック、`main` への
-   プッシュ時、または手動）がそのアーカイブをダウンロードして検証し、バージョンフォルダーを
+   公開直後に dispatch で起動、または手動で起動）がそのアーカイブをダウンロードして検証し、バージョンフォルダーを
    `kmod` ブランチへ蓄積して、公開鍵とディレクトリ一覧サイトを生成します。
-3. GitHub Pages が `kmod` ブランチを https://kmod.tatalvpai.vip/ で配信します。
+3. Cloudflare Pages が `kmod` ブランチを https://kmod.tatalvpai.vip/ で配信します。
 
 OTA 更新インデックスは OpenWrt-Action 側にあります
-（https://api.tatalvpai.vip/）。リポジトリごとに Pages サイトを分けることで、
+（https://api.tatalvpai.vip/）。ホスティングを分けることで、
 2 つのドメインが干渉しません。
 
 ## 使い方

@@ -7,7 +7,8 @@ Read [`docs/ai-quickstart.md`](docs/ai-quickstart.md) first.
 - This repository only serves the kmod feed at kmod.tatalvpai.vip.
   The OTA API site (api.tatalvpai.vip) lives in
   `MinimaxFlora/OpenWrt-Action`; never publish it from here, and never
-  publish a second Pages site from OpenWrt-Action for kmod.
+  publish the kmod feed from OpenWrt-Action; it deploys to
+  Cloudflare Pages from here.
 - The single source of kmod archives is the fixed `kmod-snapshot`
   release of `MinimaxFlora/OpenWrt-Action`
   (`x86_64-7.4-<vermagic>-r1.tar.gz`, dash instead of tilde). Do not

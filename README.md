@@ -32,16 +32,15 @@ older firmware keep working.
    `x86_64-7.4-<vermagic>-r1.tar.gz` to its fixed `kmod-snapshot`
    release whenever the kernel vermagic changes.
 2. The **Sync kmod feed** workflow here (dispatched by OpenWrt-Action
-   right after publishing, hourly as fallback, on push to `main`, or
-   manually) downloads that archive, validates it, and accumulates the
+   right after publishing, or manually) downloads that archive, validates it, and accumulates the
    version folder on the `kmod` branch with the public key and a
    directory-listing site.
-3. GitHub Pages serves the `kmod` branch at
+3. Cloudflare Pages serves the `kmod` branch at
    https://kmod.tatalvpai.vip/.
 
 The OTA update index lives in OpenWrt-Action instead
-(https://api.tatalvpai.vip/); one Pages site per repository keeps the
-two domains independent.
+(https://api.tatalvpai.vip/); separate hosting keeps the two
+domains independent.
 
 ## Usage
 
