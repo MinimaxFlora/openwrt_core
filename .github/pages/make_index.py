@@ -105,7 +105,7 @@ def readme_block(domain, kind):
 				<br>
 				<h2>OpenWrt 内核模块源（kmod）</h2>
 				<hr />
-				<br>每个文件夹对应一个内核版本，文件夹名即内核包版本（含 vermagic hash），只有 hash 与固件内核完全一致才能安装。<br><br>
+				<br>第一层文件夹是架构（x86_64 / mediatek_filogic），第二层对应一个内核版本，文件夹名即内核包版本（含 vermagic hash），只有 hash 与固件内核完全一致才能安装。旧内核版本文件夹永久保留，不会删除。<br><br>
 				<br>1. 添加 apk 公钥：<br><br>
 				<div class="well code">
 					<font color="#dd4a68">wget</font> <font color="#e90">https://%s/key-build.pem</font><br><br>
@@ -113,7 +113,7 @@ def readme_block(domain, kind):
 				</div>
 				<br>2. 添加与固件内核一致的 kmod 源：<br><br>
 				<div class="well code">
-					<font color="#dd4a68">echo</font> <font color="#690">"</font>https://%s/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/apk/repositories.d/customfeeds.list</font>
+					<font color="#dd4a68">echo</font> <font color="#690">"</font>https://%s/$(. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _)/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/apk/repositories.d/customfeeds.list</font>
 				</div>
 				<br>3. 更新 apk 软件源：<br><br>
 				<div class="well code">
@@ -169,7 +169,7 @@ def page(dir_path, url_path, site_root, domain="kmod.tatalvpai.vip", kind="kmod"
     if dir_path == site_root:
         title = domain
 
-    # breadcrumbs: /<kernel-version>/
+    # breadcrumbs: /<arch>/<kernel-version>/
     crumbs = [("", "/")]
     acc = ""
     for part in [p for p in url_path.split("/") if p]:

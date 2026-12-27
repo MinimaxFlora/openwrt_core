@@ -13,13 +13,14 @@ build firmware or sign packages.
   before opening a new one.
 - Firmware and kmod signing belong in
   [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action),
-  not here. This repository downloads its `kmod-snapshot` and
-  `kmod-mediatek_filogic` releases.
+  not here. This repository downloads every archive from its one
+  `kmod-snapshot` release.
 
 ## Development
 
 - Keep workflow files orchestration-only; put logic in `scripts/`.
-- Never delete old kernel-version folders from the `kmod` branch.
+- Never delete old kernel-version folders from the `kmod` branch;
+  sync only adds folders or refreshes the same target/version.
 - Comments are English only, one line, explaining why.
 - Update all five READMEs together when user-facing behavior changes, keeping
   the same section order in every language.

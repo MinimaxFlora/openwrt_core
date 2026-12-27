@@ -21,24 +21,25 @@
 このリポジトリは、[MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
 がビルドする ZeroWrt x86_64 と mediatek_filogic ファームウェア向けの
 署名済み apk
-カーネルモジュール（kmod）フィードを公開します。フィード内の各フォルダーは
+カーネルモジュール（kmod）フィードを公開します。フィードは 2 階層で、
+1 階層目がターゲット（`x86_64/` または `mediatek_filogic/`）、2 階層目が
 正確なカーネルバージョン（`7.4~<vermagic>-r1`）に対応し、vermagic ハッシュが
 ファームウェアのカーネルと完全に一致する場合にのみインストールできます。
-古いカーネルのフォルダーは保持されるため、古いファームウェアのルーターでも
-使い続けられます。
+古いカーネルのフォルダーは決して削除されないため、古いファームウェアの
+ルーターでも使い続けられます。
 
 ## 仕組み
 
 1. OpenWrt-Action のファームウェアビルドは、カーネルの vermagic が変わるたびに
-   kmod インデックスへ署名し、`x86_64-7.4-<vermagic>-r1.tar.gz` を固定の
-   `kmod-snapshot` リリースへ、または
-   `mediatek_filogic-7.4-<vermagic>-r1.tar.gz` を固定の
-   `kmod-mediatek_filogic` リリースへアップロードします。
+   kmod インデックスへ署名し、`<target>-7.4-<vermagic>-r1.tar.gz`
+   （`x86_64-...` または `mediatek_filogic-...`）を唯一の固定
+   `kmod-snapshot` リリースへアップロードします。古いカーネルの
+   アーカイブはそのリリースに残り、決して削除されません。
 2. このリポジトリの **Sync kmod feed** ワークフロー（OpenWrt-Action の
-   公開直後に dispatch で起動、または手動で起動）が両方のアーカイブ
-   （どちらか一方は無くても構いません）をダウンロードしてそれぞれ検証し、
-   バージョンフォルダーを `kmod` ブランチへ蓄積して、公開鍵と
-   ディレクトリ一覧サイトを生成します。
+   公開直後に dispatch で起動、または手動で起動）がリリース内の全
+   アーカイブをダウンロードしてそれぞれ検証し、バージョンフォルダーを
+   ターゲットごとに `kmod` ブランチへ蓄積（追加または同名更新のみで、
+   削除はしません）して、公開鍵とディレクトリ一覧サイトを生成します。
 3. Cloudflare Pages が `kmod` ブランチを https://kmod.tatalvpai.vip/ で配信します。
 
 OTA 更新インデックスは OpenWrt-Action 側にあります
@@ -50,7 +51,7 @@ OTA 更新インデックスは OpenWrt-Action 側にあります
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
 mv key-build.pem /etc/apk/keys
-echo "https://kmod.tatalvpai.vip/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+echo "https://kmod.tatalvpai.vip/$(. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _)/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
 apk update
 ```
 

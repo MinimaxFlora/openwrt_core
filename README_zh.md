@@ -21,19 +21,21 @@
 本仓库发布 ZeroWrt x86_64 与 mediatek_filogic 固件的签名 apk
 内核模块（kmod）源，固件由
 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
-编译。源里每个文件夹对应一个精确内核版本（`7.4~<vermagic>-r1`），只有
-vermagic hash 与固件内核完全一致才能安装。旧内核文件夹会保留，旧固件的
-路由器仍可使用。
+编译。源是两层结构：第一层是架构（`x86_64/` 或 `mediatek_filogic/`），
+第二层对应一个精确内核版本（`7.4~<vermagic>-r1`），只有 vermagic hash
+与固件内核完全一致才能安装。旧内核文件夹永不删除，旧固件的路由器仍可
+使用。
 
 ## 工作方式
 
 1. OpenWrt-Action 的固件编译在内核 vermagic 变化时签名 kmod 索引，并把
-   `x86_64-7.4-<vermagic>-r1.tar.gz` 上传到它固定的 `kmod-snapshot`
-   release，或把 `mediatek_filogic-7.4-<vermagic>-r1.tar.gz` 上传到它
-   固定的 `kmod-mediatek_filogic` release。
+   `<target>-7.4-<vermagic>-r1.tar.gz`（`x86_64-...` 或
+   `mediatek_filogic-...`）上传到它唯一固定的 `kmod-snapshot`
+   release。旧内核压缩包保留在该 release 里，永不删除。
 2. 本仓库的 **Sync kmod feed** 工作流（OpenWrt-Action 发布后立即
-   dispatch 触发，或手动触发）下载两个压缩包（任一可缺失）、逐个校验后
-   把版本文件夹累积到 `kmod` 分支，并生成公钥与目录列表站点。
+   dispatch 触发，或手动触发）下载 release 里的全部压缩包、逐个校验后
+   把版本文件夹按架构累积到 `kmod` 分支（只新增或同名更新，永不删除），
+   并生成公钥与目录列表站点。
 3. Cloudflare Pages 把 `kmod` 分支发布到 https://kmod.tatalvpai.vip/。
 
 OTA 更新索引在 OpenWrt-Action 仓库（https://api.tatalvpai.vip/）；
@@ -44,7 +46,7 @@ OTA 更新索引在 OpenWrt-Action 仓库（https://api.tatalvpai.vip/）；
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
 mv key-build.pem /etc/apk/keys
-echo "https://kmod.tatalvpai.vip/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+echo "https://kmod.tatalvpai.vip/$(. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _)/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
 apk update
 ```
 

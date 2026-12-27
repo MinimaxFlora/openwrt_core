@@ -20,50 +20,56 @@ emit() {
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-# Vermagic folders from every target share one feed root; the hash in
-# each folder name keeps targets from colliding.
-sources=("kmod-snapshot:x86_64" "kmod-mediatek_filogic:mediatek_filogic")
-versions=()
-for source in "${sources[@]}"; do
-    release_tag="${source%%:*}"
-    prefix="${source#*:}"
-    # A missing release means that target published no kmods yet; that
-    # is a wait state, not a failure worth turning the workflow red.
-    if ! output="$(gh api --silent "repos/$source_repo/releases/tags/$release_tag" 2>&1)"; then
-        if grep -q "404" <<<"$output"; then
-            echo "::notice::$source_repo has no $release_tag release yet; skipping $prefix"
-            continue
+# One fixed release holds every architecture and every kernel version;
+# old archives stay in it, so all of them sync on every run.
+release_tag="kmod-snapshot"
+arches=("x86_64" "mediatek_filogic")
+# A missing release means no kmods were published yet; that is a wait
+# state, not a failure worth turning the workflow red.
+if ! output="$(gh api --silent "repos/$source_repo/releases/tags/$release_tag" 2>&1)"; then
+    if grep -q "404" <<<"$output"; then
+        echo "::notice::$source_repo has no $release_tag release yet; nothing to sync"
+        emit changed false
+        emit published false
+        exit 0
+    fi
+    echo "error: release check failed for $release_tag: $output" >&2
+    exit 1
+fi
+
+mkdir -p "$work/download"
+gh release download "$release_tag" --repo "$source_repo" \
+    --pattern "x86_64-*.tar.gz" --pattern "mediatek_filogic-*.tar.gz" \
+    --dir "$work/download"
+
+# Validate every archive before touching the branch, so a malformed
+# release can never half-publish.
+entries=()
+shopt -s nullglob
+for arch in "${arches[@]}"; do
+    for archive in "$work/download/$arch"-*.tar.gz; do
+        archive_name="$(basename "$archive")"
+        if [[ ! "$archive_name" =~ ^$arch-([0-9]+\.[0-9]+)-([0-9a-f]+)-(r[0-9]+)\.tar\.gz$ ]]; then
+            echo "error: unexpected archive name: $archive_name" >&2
+            exit 1
         fi
-        echo "error: release check failed for $release_tag: $output" >&2
-        exit 1
-    fi
-
-    mkdir -p "$work/download-$prefix"
-    gh release download "$release_tag" --repo "$source_repo" \
-        --pattern "$prefix-*.tar.gz" --dir "$work/download-$prefix"
-    shopt -s nullglob
-    archives=("$work/download-$prefix/$prefix"-*.tar.gz)
-    if [[ "${#archives[@]}" -ne 1 ]]; then
-        echo "error: expected exactly one $prefix kmod archive in $release_tag, got ${#archives[@]}" >&2
-        exit 1
-    fi
-    archive_name="$(basename "${archives[0]}")"
-    if [[ ! "$archive_name" =~ ^$prefix-[0-9]+\.[0-9]+-[0-9a-f]+-r[0-9]+\.tar\.gz$ ]]; then
-        echo "error: unexpected archive name: $archive_name" >&2
-        exit 1
-    fi
-
-    mkdir -p "$work/extract-$prefix"
-    version="$(python3 "$repo_root/scripts/extract-kmod.py" "${archives[0]}" "$work/extract-$prefix")"
-    echo "syncing $prefix kmod feed for kernel $version"
-    versions+=("$prefix:$version")
+        expected="${BASH_REMATCH[1]}~${BASH_REMATCH[2]}-${BASH_REMATCH[3]}"
+        extract_dir="$work/extract/${archive_name%.tar.gz}"
+        mkdir -p "$extract_dir"
+        version="$(python3 "$repo_root/scripts/extract-kmod.py" "$archive" "$extract_dir")"
+        # The folder inside must be the kernel the file name promises,
+        # or routers would fetch modules for the wrong vermagic.
+        if [[ "$version" != "$expected" ]]; then
+            echo "error: $archive_name holds $version, expected $expected" >&2
+            exit 1
+        fi
+        echo "syncing $arch kmod feed for kernel $version"
+        entries+=("$arch/$version")
+    done
 done
-
-if [[ "${#versions[@]}" -eq 0 ]]; then
-    echo "::notice::no kmod release published yet; nothing to sync"
-    emit changed false
-    emit published false
-    exit 0
+if [[ "${#entries[@]}" -eq 0 ]]; then
+    echo "error: no kmod archives in $release_tag" >&2
+    exit 1
 fi
 
 site="$work/site"
@@ -75,23 +81,58 @@ else
     git -C "$site" remote add origin "$remote_url"
 fi
 
-# Old kernel folders stay: routers on older firmware still need them.
-version_names=()
-for entry in "${versions[@]}"; do
-    prefix="${entry%%:*}"
-    version="${entry#*:}"
-    version_names+=("$version")
-    rm -rf "${site:?}/${version:?}"
-    cp -a "$work/extract-$prefix/$version" "$site/"
+for arch in "${arches[@]}"; do
+    mkdir -p "$site/$arch"
+done
+# Root-level version folders predate the per-arch layout and are x86_64;
+# move them under x86_64/ instead of deleting, old firmware needs them.
+for dir in "$site"/*/; do
+    name="$(basename "$dir")"
+    if [[ "$name" =~ ^[0-9]+\.[0-9]+~[0-9a-f]+-r[0-9]+$ ]]; then
+        if [[ -d "$site/x86_64/$name" ]]; then
+            # Already migrated or synced: that copy wins and the root
+            # one is a stale duplicate of content that stays published.
+            rm -rf "${site:?}/${name:?}"
+        else
+            mv "$dir" "$site/x86_64/$name"
+        fi
+        echo "migrated $name to x86_64/$name"
+    fi
+done
+# Old kernel folders stay forever: only add new ones or refresh the
+# same arch/version in place, never delete another version.
+for entry in "${entries[@]}"; do
+    arch="${entry%%/*}"
+    version="${entry#*/}"
+    rm -rf "${site:?}/${arch:?}/${version:?}"
+    cp -a "$work/extract/$arch-${version/\~/-}/$version" "$site/$arch/"
+done
+# Accumulated folders absent from the release get fresh clone mtimes
+# every run; pin them so their listings stay byte-identical.
+for arch in "${arches[@]}"; do
+    for dir in "$site/$arch"/*/; do
+        entry="$arch/$(basename "$dir")"
+        synced=false
+        for known in "${entries[@]}"; do
+            [[ "$known" == "$entry" ]] && synced=true
+        done
+        if [[ "$synced" == false ]]; then
+            find "$dir" -exec touch -d @946684800 {} +
+        fi
+    done
 done
 cp "$repo_root/.github/keys/key-build.pem" "$site/"
 # Listing CSS/JS are inlined into index.html; drop stale copies.
 rm -f "$site/browse.css" "$site/browse.js"
 cp "$repo_root/.github/pages/favicon.ico" "$site/"
 printf '%s\n' "$domain" >"$site/CNAME"
-# Asset mtimes would otherwise change the listing on every sync.
-touch -r "$site/${version_names[0]}/packages.adb" "$site/key-build.pem" \
-    "$site/favicon.ico"
+# Asset and folder mtimes would otherwise change the listing on every
+# sync (index.html creation bumps folders) and defeat the check below.
+touch -r "$site/${entries[0]}/packages.adb" "$site/key-build.pem" \
+    "$site/favicon.ico" "$site/x86_64" "$site/mediatek_filogic"
+for adb in "$site"/x86_64/*/packages.adb "$site"/mediatek_filogic/*/packages.adb; do
+    touch -r "$adb" "$(dirname "$adb")"
+done
 : >"$site/.nojekyll"
 python3 "$repo_root/.github/pages/make_index.py" "$site" "$domain" kmod
 
@@ -103,11 +144,11 @@ if git diff --cached --quiet; then
     echo "feed unchanged"
     emit changed false
     emit published true
-    emit version "${version_names[*]}"
+    emit version "${entries[*]}"
     exit 0
 fi
-git commit -q -m "kmod: ${version_names[*]}"
+git commit -q -m "kmod: ${entries[*]}"
 git push -q origin "$site_branch"
 emit changed true
 emit published true
-emit version "${version_names[*]}"
+emit version "${entries[*]}"

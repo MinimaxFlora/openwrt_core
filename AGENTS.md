@@ -10,23 +10,27 @@ Read [`docs/ai-quickstart.md`](docs/ai-quickstart.md) first.
   publish the kmod feed from OpenWrt-Action; it deploys to
   Cloudflare Pages from here.
 - The only source of kmod archives is `MinimaxFlora/OpenWrt-Action`:
-  its fixed `kmod-snapshot` release (`x86_64-7.4-<vermagic>-r1.tar.gz`)
-  and `kmod-mediatek_filogic` release
-  (`mediatek_filogic-7.4-<vermagic>-r1.tar.gz`), dash instead of tilde.
-  Both targets accumulate in the same feed root; the vermagic hash in
-  each folder name keeps them apart. Do not build, sign, or hand-edit
-  kmod packages here; signing happens in OpenWrt-Action with its
-  `APK_PRIVATE_KEY` secret.
-- Version folders on the `kmod` branch are named by the exact kernel
-  package version (`7.4~<vermagic>-r1`, tilde kept) and accumulate:
-  never delete old kernel folders, routers on older firmware need
-  them. Deleting one folder is the manual way to force a republish.
+  its one fixed `kmod-snapshot` release, holding every architecture
+  and kernel version as `<target>-7.4-<vermagic>-r1.tar.gz`
+  (`x86_64-...` and `mediatek_filogic-...`, dash instead of tilde).
+  Sync every archive in it, old kernel versions included; never drop
+  an old asset. Do not build, sign, or hand-edit kmod packages here;
+  signing happens in OpenWrt-Action with its `APK_PRIVATE_KEY`
+  secret.
+- The `kmod` branch is two levels deep: `<target>/<version>/`, where
+  the version folder is the exact kernel package version
+  (`7.4~<vermagic>-r1`, tilde kept). Version folders only accumulate:
+  add new ones or refresh the same target/version in place, never
+  delete an old kernel folder, routers on older firmware need them.
+  Root-level version folders predate this layout, are x86_64, and
+  migrate under `x86_64/` (moved, not deleted) on the next sync.
+  Deleting one folder is the manual way to force a republish.
 - `scripts/extract-kmod.py` validation (single version folder,
   `packages.adb` present, no unsafe paths or links) must stay in the
   sync path; a malformed archive must fail before touching the branch.
-- A missing release for either target is a wait state, not an error:
-  sync the other target, and exit 0 with `published=false` only when
-  both releases are missing.
+- A missing `kmod-snapshot` release is a wait state, not an error:
+  exit 0 with `published=false`. One architecture absent from the
+  release just syncs the other.
 - Comments are English only, one concise line explaining why, not
   what. Preserve copyright, license, and security headers.
 - All five READMEs change together with the same section order and

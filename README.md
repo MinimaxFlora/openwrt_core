@@ -21,23 +21,25 @@
 This repository publishes the signed apk kernel-module (kmod) feed for
 the ZeroWrt x86_64 and mediatek_filogic firmware built by
 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action).
-Each folder on the feed is one exact kernel version
+The feed is two levels deep: target (`x86_64/` or
+`mediatek_filogic/`), then one exact kernel version
 (`7.4~<vermagic>-r1`); modules only install on a kernel with the
-identical vermagic hash. Old kernel folders are kept so routers on
-older firmware keep working.
+identical vermagic hash. Old kernel folders are never deleted, so
+routers on older firmware keep working.
 
 ## How it works
 
 1. A firmware build in OpenWrt-Action signs the kmod index and uploads
-   `x86_64-7.4-<vermagic>-r1.tar.gz` to its fixed `kmod-snapshot`
-   release, or `mediatek_filogic-7.4-<vermagic>-r1.tar.gz` to its fixed
-   `kmod-mediatek_filogic` release, whenever the kernel vermagic
-   changes.
+   `<target>-7.4-<vermagic>-r1.tar.gz` (`x86_64-...` or
+   `mediatek_filogic-...`) to its one fixed `kmod-snapshot` release
+   whenever the kernel vermagic changes. Old kernel archives stay in
+   that release; they are never deleted.
 2. The **Sync kmod feed** workflow here (dispatched by OpenWrt-Action
-   right after publishing, or manually) downloads both archives
-   (either may be absent), validates each one, and accumulates the
-   version folders on the `kmod` branch with the public key and a
-   directory-listing site.
+   right after publishing, or manually) downloads every archive in
+   the release, validates each one, and accumulates the version
+   folders under their target on the `kmod` branch (adding new ones
+   or refreshing the same name, never deleting) with the public key
+   and a directory-listing site.
 3. Cloudflare Pages serves the `kmod` branch at
    https://kmod.tatalvpai.vip/.
 
@@ -50,7 +52,7 @@ domains independent.
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
 mv key-build.pem /etc/apk/keys
-echo "https://kmod.tatalvpai.vip/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+echo "https://kmod.tatalvpai.vip/$(. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _)/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
 apk update
 ```
 
