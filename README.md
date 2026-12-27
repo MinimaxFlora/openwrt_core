@@ -19,7 +19,7 @@
 ## About
 
 This repository publishes the signed apk kernel-module (kmod) feed for
-the ZeroWrt x86_64 firmware built by
+the ZeroWrt x86_64 and mediatek_filogic firmware built by
 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action).
 Each folder on the feed is one exact kernel version
 (`7.4~<vermagic>-r1`); modules only install on a kernel with the
@@ -30,10 +30,13 @@ older firmware keep working.
 
 1. A firmware build in OpenWrt-Action signs the kmod index and uploads
    `x86_64-7.4-<vermagic>-r1.tar.gz` to its fixed `kmod-snapshot`
-   release whenever the kernel vermagic changes.
+   release, or `mediatek_filogic-7.4-<vermagic>-r1.tar.gz` to its fixed
+   `kmod-mediatek_filogic` release, whenever the kernel vermagic
+   changes.
 2. The **Sync kmod feed** workflow here (dispatched by OpenWrt-Action
-   right after publishing, or manually) downloads that archive, validates it, and accumulates the
-   version folder on the `kmod` branch with the public key and a
+   right after publishing, or manually) downloads both archives
+   (either may be absent), validates each one, and accumulates the
+   version folders on the `kmod` branch with the public key and a
    directory-listing site.
 3. Cloudflare Pages serves the `kmod` branch at
    https://kmod.tatalvpai.vip/.

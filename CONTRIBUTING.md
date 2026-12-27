@@ -13,7 +13,8 @@ build firmware or sign packages.
   before opening a new one.
 - Firmware and kmod signing belong in
   [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action),
-  not here. This repository downloads its `kmod-snapshot` release.
+  not here. This repository downloads its `kmod-snapshot` and
+  `kmod-mediatek_filogic` releases.
 
 ## Development
 

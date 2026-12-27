@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and extract a kmod-snapshot archive.
+"""Validate and extract a kmod archive.
 
 The archive must contain exactly one top-level kernel-version folder
 (7.4~<vermagic>-r1) with a signed packages.adb index. Anything else is

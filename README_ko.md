@@ -19,7 +19,8 @@
 ## 소개
 
 이 저장소는 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)이
-빌드하는 ZeroWrt x86_64 펌웨어용 서명된 apk 커널 모듈(kmod) 피드를
+빌드하는 ZeroWrt x86_64 및 mediatek_filogic 펌웨어용 서명된 apk
+커널 모듈(kmod) 피드를
 게시합니다. 피드의 각 폴더는 정확한 커널 버전(`7.4~<vermagic>-r1`)에
 대응하며, vermagic 해시가 펌웨어 커널과 완전히 일치할 때만 설치할 수
 있습니다. 이전 커널 폴더는 유지되므로 오래된 펌웨어의 라우터도 계속
@@ -29,9 +30,12 @@
 
 1. OpenWrt-Action의 펌웨어 빌드는 커널 vermagic이 바뀔 때마다 kmod
    인덱스에 서명하고 `x86_64-7.4-<vermagic>-r1.tar.gz`를 고정된
-   `kmod-snapshot` 릴리스에 업로드합니다.
+   `kmod-snapshot` 릴리스에, 또는
+   `mediatek_filogic-7.4-<vermagic>-r1.tar.gz`를 고정된
+   `kmod-mediatek_filogic` 릴리스에 업로드합니다.
 2. 이 저장소의 **Sync kmod feed** 워크플로(OpenWrt-Action 게시 직후
-   dispatch로 실행하거나 수동으로 실행)가 해당 아카이브를 다운로드해 검증하고, 버전 폴더를 `kmod`
+   dispatch로 실행하거나 수동으로 실행)가 두 아카이브(어느 한쪽은
+   없어도 됩니다)를 다운로드해 각각 검증하고, 버전 폴더를 `kmod`
    브랜치에 누적하며 공개 키와 디렉터리 목록 사이트를 생성합니다.
 3. Cloudflare Pages가 `kmod` 브랜치를 https://kmod.tatalvpai.vip/ 에서
    제공합니다.

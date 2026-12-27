@@ -19,7 +19,8 @@
 ## 概要
 
 このリポジトリは、[MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
-がビルドする ZeroWrt x86_64 ファームウェア向けの署名済み apk
+がビルドする ZeroWrt x86_64 と mediatek_filogic ファームウェア向けの
+署名済み apk
 カーネルモジュール（kmod）フィードを公開します。フィード内の各フォルダーは
 正確なカーネルバージョン（`7.4~<vermagic>-r1`）に対応し、vermagic ハッシュが
 ファームウェアのカーネルと完全に一致する場合にのみインストールできます。
@@ -30,10 +31,14 @@
 
 1. OpenWrt-Action のファームウェアビルドは、カーネルの vermagic が変わるたびに
    kmod インデックスへ署名し、`x86_64-7.4-<vermagic>-r1.tar.gz` を固定の
-   `kmod-snapshot` リリースへアップロードします。
+   `kmod-snapshot` リリースへ、または
+   `mediatek_filogic-7.4-<vermagic>-r1.tar.gz` を固定の
+   `kmod-mediatek_filogic` リリースへアップロードします。
 2. このリポジトリの **Sync kmod feed** ワークフロー（OpenWrt-Action の
-   公開直後に dispatch で起動、または手動で起動）がそのアーカイブをダウンロードして検証し、バージョンフォルダーを
-   `kmod` ブランチへ蓄積して、公開鍵とディレクトリ一覧サイトを生成します。
+   公開直後に dispatch で起動、または手動で起動）が両方のアーカイブ
+   （どちらか一方は無くても構いません）をダウンロードしてそれぞれ検証し、
+   バージョンフォルダーを `kmod` ブランチへ蓄積して、公開鍵と
+   ディレクトリ一覧サイトを生成します。
 3. Cloudflare Pages が `kmod` ブランチを https://kmod.tatalvpai.vip/ で配信します。
 
 OTA 更新インデックスは OpenWrt-Action 側にあります

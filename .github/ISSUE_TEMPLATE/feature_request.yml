@@ -7,9 +7,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        This repository only builds x86_64 firmware from
-        `zerowrt/zerowrt`. Upstream package or kernel requests belong in
-        the source repository.
+        This repository only syncs and serves the signed kmod feed for
+        ZeroWrt x86_64 and mediatek_filogic firmware. Firmware, package,
+        or kernel requests belong in `MinimaxFlora/OpenWrt-Action` or
+        `zerowrt/zerowrt`.
   - type: textarea
     id: problem
     attributes:
