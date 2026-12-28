@@ -12,7 +12,8 @@ Read [`docs/ai-quickstart.md`](docs/ai-quickstart.md) first.
 - The only source of kmod archives is `MinimaxFlora/OpenWrt-Action`:
   its one fixed `kmod-snapshot` release, holding every architecture
   and kernel version as `<target>-7.4-<vermagic>-r1.tar.gz`
-  (`x86_64-...` and `mediatek_filogic-...`, dash instead of tilde).
+  (`x86_64-...`, `mediatek_filogic-...`, and
+  `qualcommax_ipq60xx-...`, dash instead of tilde).
   Sync every archive in it, old kernel versions included; never drop
   an old asset. Do not build, sign, or hand-edit kmod packages here;
   signing happens in OpenWrt-Action with its `APK_PRIVATE_KEY`

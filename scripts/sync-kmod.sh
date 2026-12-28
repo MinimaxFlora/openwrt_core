@@ -23,7 +23,7 @@ trap 'rm -rf "$work"' EXIT
 # One fixed release holds every architecture and every kernel version;
 # old archives stay in it, so all of them sync on every run.
 release_tag="kmod-snapshot"
-arches=("x86_64" "mediatek_filogic")
+arches=("x86_64" "mediatek_filogic" "qualcommax_ipq60xx")
 # A missing release means no kmods were published yet; that is a wait
 # state, not a failure worth turning the workflow red.
 if ! output="$(gh api --silent "repos/$source_repo/releases/tags/$release_tag" 2>&1)"; then
@@ -40,6 +40,7 @@ fi
 mkdir -p "$work/download"
 gh release download "$release_tag" --repo "$source_repo" \
     --pattern "x86_64-*.tar.gz" --pattern "mediatek_filogic-*.tar.gz" \
+    --pattern "qualcommax_ipq60xx-*.tar.gz" \
     --dir "$work/download"
 
 # Validate every archive before touching the branch, so a malformed
@@ -129,8 +130,10 @@ printf '%s\n' "$domain" >"$site/CNAME"
 # Asset and folder mtimes would otherwise change the listing on every
 # sync (index.html creation bumps folders) and defeat the check below.
 touch -r "$site/${entries[0]}/packages.adb" "$site/key-build.pem" \
-    "$site/favicon.ico" "$site/x86_64" "$site/mediatek_filogic"
-for adb in "$site"/x86_64/*/packages.adb "$site"/mediatek_filogic/*/packages.adb; do
+    "$site/favicon.ico" "$site/x86_64" "$site/mediatek_filogic" \
+    "$site/qualcommax_ipq60xx"
+for adb in "$site"/x86_64/*/packages.adb "$site"/mediatek_filogic/*/packages.adb \
+    "$site"/qualcommax_ipq60xx/*/packages.adb; do
     touch -r "$adb" "$(dirname "$adb")"
 done
 : >"$site/.nojekyll"

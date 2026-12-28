@@ -31,7 +31,7 @@
 
 1. OpenWrt-Action의 펌웨어 빌드는 커널 vermagic이 바뀔 때마다 kmod
    인덱스에 서명하고 `<target>-7.4-<vermagic>-r1.tar.gz`(`x86_64-...`
-   또는 `mediatek_filogic-...`)를 유일한 고정 `kmod-snapshot`
+   또는 `mediatek_filogic-...`, `qualcommax_ipq60xx-...`)를 유일한 고정 `kmod-snapshot`
    릴리스에 업로드합니다. 이전 커널 아카이브는 그 릴리스에 남아
    절대 삭제되지 않습니다.
 2. 이 저장소의 **Sync kmod feed** 워크플로(OpenWrt-Action 게시 직후

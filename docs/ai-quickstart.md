@@ -2,7 +2,7 @@
 
 This repository serves one thing: the signed kmod feed at
 https://kmod.tatalvpai.vip/ for ZeroWrt x86_64 and
-mediatek_filogic firmware. It does not build firmware or sign
+mediatek_filogic, and qualcommax_ipq60xx firmware. It does not build firmware or sign
 packages.
 
 | Path | Purpose |
@@ -17,7 +17,7 @@ packages.
 
 Branches: `main` holds the sync machinery; `kmod` holds the
 accumulated feed site (`x86_64/<version>/` and
-`mediatek_filogic/<version>/`, old versions never deleted) and is
+`mediatek_filogic/<version>/`, `qualcommax_ipq60xx/<version>/`, old versions never deleted) and is
 what Cloudflare Pages deploys. The OTA
 API site (api.tatalvpai.vip) belongs to OpenWrt-Action; the two
 sites are hosted separately.

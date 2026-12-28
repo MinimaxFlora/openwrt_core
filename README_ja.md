@@ -19,10 +19,10 @@
 ## 概要
 
 このリポジトリは、[MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
-がビルドする ZeroWrt x86_64 と mediatek_filogic ファームウェア向けの
+がビルドする ZeroWrt x86_64、mediatek_filogic、qualcommax_ipq60xx ファームウェア向けの
 署名済み apk
 カーネルモジュール（kmod）フィードを公開します。フィードは 2 階層で、
-1 階層目がターゲット（`x86_64/` または `mediatek_filogic/`）、2 階層目が
+1 階層目がターゲット（`x86_64/`、`mediatek_filogic/`、`qualcommax_ipq60xx/`）、2 階層目が
 正確なカーネルバージョン（`7.4~<vermagic>-r1`）に対応し、vermagic ハッシュが
 ファームウェアのカーネルと完全に一致する場合にのみインストールできます。
 古いカーネルのフォルダーは決して削除されないため、古いファームウェアの
@@ -32,7 +32,7 @@
 
 1. OpenWrt-Action のファームウェアビルドは、カーネルの vermagic が変わるたびに
    kmod インデックスへ署名し、`<target>-7.4-<vermagic>-r1.tar.gz`
-   （`x86_64-...` または `mediatek_filogic-...`）を唯一の固定
+   （`x86_64-...`、`mediatek_filogic-...`、`qualcommax_ipq60xx-...`）を唯一の固定
    `kmod-snapshot` リリースへアップロードします。古いカーネルの
    アーカイブはそのリリースに残り、決して削除されません。
 2. このリポジトリの **Sync kmod feed** ワークフロー（OpenWrt-Action の

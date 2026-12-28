@@ -18,10 +18,10 @@
 
 ## 关于
 
-本仓库发布 ZeroWrt x86_64 与 mediatek_filogic 固件的签名 apk
+本仓库发布 ZeroWrt x86_64、mediatek_filogic 与 qualcommax_ipq60xx 固件的签名 apk
 内核模块（kmod）源，固件由
 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
-编译。源是两层结构：第一层是架构（`x86_64/` 或 `mediatek_filogic/`），
+编译。源是两层结构：第一层是架构（`x86_64/`、`mediatek_filogic/` 或 `qualcommax_ipq60xx/`），
 第二层对应一个精确内核版本（`7.4~<vermagic>-r1`），只有 vermagic hash
 与固件内核完全一致才能安装。旧内核文件夹永不删除，旧固件的路由器仍可
 使用。
@@ -30,7 +30,7 @@
 
 1. OpenWrt-Action 的固件编译在内核 vermagic 变化时签名 kmod 索引，并把
    `<target>-7.4-<vermagic>-r1.tar.gz`（`x86_64-...` 或
-   `mediatek_filogic-...`）上传到它唯一固定的 `kmod-snapshot`
+   `mediatek_filogic-...`、`qualcommax_ipq60xx-...`）上传到它唯一固定的 `kmod-snapshot`
    release。旧内核压缩包保留在该 release 里，永不删除。
 2. 本仓库的 **Sync kmod feed** 工作流（OpenWrt-Action 发布后立即
    dispatch 触发，或手动触发）下载 release 里的全部压缩包、逐个校验后

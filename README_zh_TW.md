@@ -18,7 +18,7 @@
 
 ## 關於
 
-本儲存庫發布 ZeroWrt x86_64 與 mediatek_filogic 韌體的簽名 apk
+本儲存庫發布 ZeroWrt x86_64、mediatek_filogic 與 qualcommax_ipq60xx 韌體的簽名 apk
 核心模組（kmod）來源，韌體由
 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
 編譯。來源是兩層結構：第一層是架構（`x86_64/` 或
@@ -30,7 +30,7 @@
 
 1. OpenWrt-Action 的韌體編譯在核心 vermagic 變化時簽名 kmod 索引，並把
    `<target>-7.4-<vermagic>-r1.tar.gz`（`x86_64-...` 或
-   `mediatek_filogic-...`）上傳到它唯一固定的 `kmod-snapshot`
+   `mediatek_filogic-...`、`qualcommax_ipq60xx-...`）上傳到它唯一固定的 `kmod-snapshot`
    release。舊核心壓縮包保留在該 release 裡，永不刪除。
 2. 本儲存庫的 **Sync kmod feed** 工作流程（OpenWrt-Action 發布後立即
    dispatch 觸發，或手動觸發）下載 release 裡的全部壓縮包、逐個驗證後
