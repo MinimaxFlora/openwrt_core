@@ -16,7 +16,7 @@
   <a href="README.md">简体中文</a> · <a href="README_zh_TW.md">繁體中文</a> · English · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
 </p>
 
-## About
+## ℹ️ About
 
 This repository publishes the signed apk kernel-module (kmod) feed for
 the ZeroWrt x86_64, mediatek_filogic, and qualcommax_ipq60xx firmware built by
@@ -27,7 +27,10 @@ The feed is two levels deep: target (`x86_64/` or
 identical vermagic hash. Old kernel folders are never deleted, so
 routers on older firmware keep working.
 
-## How it works
+> [!WARNING]
+> **Kmods must match the running kernel's vermagic exactly**; mismatched modules are refused. 6m devices use their own `qualcommax_ipq60xx_6m` feed — never mix it with the standard `qualcommax_ipq60xx`.
+
+## 🔧 How it works
 
 1. A firmware build in OpenWrt-Action signs the kmod index and uploads
    `<target>-7.4-<vermagic>-r1.tar.gz` (`x86_64-...` or
@@ -47,7 +50,10 @@ The OTA update index lives in OpenWrt-Action instead
 (https://api.tatalvpai.vip/); separate hosting keeps the two
 domains independent.
 
-## Usage
+> [!IMPORTANT]
+> Old version folders are kept forever; routers on older firmware still install from them. **Never delete content on the `kmod` branch by hand** — the sync workflow only adds or refreshes in place.
+
+## 📥 Usage
 
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
@@ -59,7 +65,10 @@ apk update
 ZeroWrt firmware presets the key and feed URL on first boot, so this
 is only needed on other OpenWrt builds.
 
-## Development
+> [!NOTE]
+> ZeroWrt firmware presets the public key and feed URL on first boot; the manual steps above are only for other OpenWrt firmware.
+
+## 🛠️ Development
 
 ```sh
 bash tests/run.sh
@@ -71,6 +80,6 @@ yamllint .github/ .yamllint.yml
 
 See [docs/README.md](docs/README.md) and [AGENTS.md](AGENTS.md).
 
-## License
+## 📄 License
 
 MIT, see [LICENSE](LICENSE).

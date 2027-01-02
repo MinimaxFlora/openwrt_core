@@ -16,7 +16,7 @@
   <a href="README.md">简体中文</a> · <a href="README_zh_TW.md">繁體中文</a> · <a href="README_en.md">English</a> · 日本語 · <a href="README_ko.md">한국어</a>
 </p>
 
-## 概要
+## ℹ️ 概要
 
 このリポジトリは、[MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
 がビルドする ZeroWrt x86_64、mediatek_filogic、qualcommax_ipq60xx ファームウェア向けの
@@ -28,7 +28,10 @@
 古いカーネルのフォルダーは決して削除されないため、古いファームウェアの
 ルーターでも使い続けられます。
 
-## 仕組み
+> [!WARNING]
+> **kmod は実行中カーネルの vermagic と完全に一致する必要があります**。一致しないモジュールはインストールを拒否されます。6m デバイスは専用の `qualcommax_ipq60xx_6m` フィードを使い、標準版 `qualcommax_ipq60xx` と混用しないでください。
+
+## 🔧 仕組み
 
 1. OpenWrt-Action のファームウェアビルドは、カーネルの vermagic が変わるたびに
    kmod インデックスへ署名し、`<target>-7.4-<vermagic>-r1.tar.gz`
@@ -46,7 +49,10 @@ OTA 更新インデックスは OpenWrt-Action 側にあります
 （https://api.tatalvpai.vip/）。ホスティングを分けることで、
 2 つのドメインが干渉しません。
 
-## 使い方
+> [!IMPORTANT]
+> 古いバージョンフォルダーは永久に保持され、古いファームウェアのルーターが今もそこからインストールします。**`kmod` ブランチの内容を手作業で削除しないでください**。同期ワークフローは追加または同名更新のみを行います。
+
+## 📥 使い方
 
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
@@ -58,7 +64,10 @@ apk update
 ZeroWrt ファームウェアは初回起動時に鍵とフィード URL を設定済みのため、
 手動設定が必要なのは他の OpenWrt ビルドだけです。
 
-## 開発
+> [!NOTE]
+> ZeroWrt ファームウェアは初回起動時に公開鍵とフィード URL を設定済みです。上記の手動手順は他の OpenWrt ファームウェア専用です。
+
+## 🛠️ 開発
 
 ```sh
 bash tests/run.sh
@@ -70,6 +79,6 @@ yamllint .github/ .yamllint.yml
 
 [docs/README.md](docs/README.md) と [AGENTS.md](AGENTS.md) を参照してください。
 
-## ライセンス
+## 📄 ライセンス
 
 MIT。[LICENSE](LICENSE) を参照してください。

@@ -16,17 +16,20 @@
   <a href="README.md">简体中文</a> · 繁體中文 · <a href="README_en.md">English</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
 </p>
 
-## 關於
+## ℹ️ 關於
 
-本儲存庫發布 ZeroWrt x86_64、mediatek_filogic 與 qualcommax_ipq60xx 韌體的簽名 apk
+本儲存庫發布 ZeroWrt x86_64、mediatek_filogic、qualcommax_ipq60xx_6m 與 qualcommax_ipq60xx 韌體的簽名 apk
 核心模組（kmod）來源，韌體由
 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
-編譯。來源是兩層結構：第一層是架構（`x86_64/` 或
-`mediatek_filogic/`），第二層對應一個精確核心版本
+編譯。來源是兩層結構：第一層是架構（`x86_64/`、`mediatek_filogic/`、`qualcommax_ipq60xx_6m/` 或
+`qualcommax_ipq60xx/`），第二層對應一個精確核心版本
 （`7.4~<vermagic>-r1`），只有 vermagic hash 與韌體核心完全一致才能
 安裝。舊核心資料夾永不刪除，舊韌體的路由器仍可使用。
 
-## 工作方式
+> [!WARNING]
+> **kmod 必須與執行核心的 vermagic 完全對應**，版本不一致的模組會被拒絕安裝。6m 裝置使用單獨的 `qualcommax_ipq60xx_6m` 來源，不要與標準版 `qualcommax_ipq60xx` 混用。
+
+## 🔧 工作方式
 
 1. OpenWrt-Action 的韌體編譯在核心 vermagic 變化時簽名 kmod 索引，並把
    `<target>-7.4-<vermagic>-r1.tar.gz`（`x86_64-...` 或
@@ -41,7 +44,10 @@
 OTA 更新索引在 OpenWrt-Action 儲存庫（https://api.tatalvpai.vip/）；
 兩個網站分開託管，兩個網域互不影響。
 
-## 使用方法
+> [!IMPORTANT]
+> 舊版本資料夾永久保留，舊韌體的路由器仍要靠它裝套件。**不要手動刪除 `kmod` 分支裡的內容**，同步工作流只新增或同名更新。
+
+## 📥 使用方法
 
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
@@ -52,7 +58,10 @@ apk update
 
 ZeroWrt 韌體首次開機已預置公鑰和來源位址，只有其他 OpenWrt 韌體才需要手動加入。
 
-## 開發
+> [!NOTE]
+> ZeroWrt 韌體首啟已預置公鑰與來源位址，上面的手動新增只適用於其他 OpenWrt 韌體。
+
+## 🛠️ 開發
 
 ```sh
 bash tests/run.sh
@@ -64,6 +73,6 @@ yamllint .github/ .yamllint.yml
 
 詳見 [docs/README.md](docs/README.md) 與 [AGENTS.md](AGENTS.md)。
 
-## 授權
+## 📄 授權
 
 MIT，見 [LICENSE](LICENSE)。

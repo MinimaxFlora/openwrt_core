@@ -362,6 +362,11 @@ check "workflow deploys the kmod branch" contains .github/workflows/sync.yml "re
 check "no api site in this repository" not_contains .github/workflows/sync.yml "api.tatalvpai.vip"
 check "feed key exists" test -s .github/keys/key-build.pem
 check "banner exists" test -s assets/banner.jpg
+for readme in README.md README_zh_TW.md README_en.md README_ja.md README_ko.md; do
+    for alert in WARNING IMPORTANT NOTE; do
+        check "$readme has $alert alert" contains "$readme" "[!$alert]"
+    done
+done
 
 echo
 echo "$pass passed, $fail failed"

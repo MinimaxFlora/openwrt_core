@@ -16,17 +16,20 @@
   简体中文 · <a href="README_zh_TW.md">繁體中文</a> · <a href="README_en.md">English</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
 </p>
 
-## 关于
+## ℹ️ 关于
 
 本仓库发布 ZeroWrt x86_64、mediatek_filogic 与 qualcommax_ipq60xx 固件的签名 apk
 内核模块（kmod）源，固件由
 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
-编译。源是两层结构：第一层是架构（`x86_64/`、`mediatek_filogic/` 或 `qualcommax_ipq60xx/`），
+编译。源是两层结构：第一层是架构（`x86_64/`、`mediatek_filogic/`、`qualcommax_ipq60xx_6m/` 或 `qualcommax_ipq60xx/`），
 第二层对应一个精确内核版本（`7.4~<vermagic>-r1`），只有 vermagic hash
 与固件内核完全一致才能安装。旧内核文件夹永不删除，旧固件的路由器仍可
 使用。
 
-## 工作方式
+> [!WARNING]
+> **kmod 必须与运行内核的 vermagic 完全对应**，版本不一致的模块会被拒绝安装。6m 设备使用单独的 `qualcommax_ipq60xx_6m` 源，不要与标准版 `qualcommax_ipq60xx` 混用。
+
+## 🔧 工作方式
 
 1. OpenWrt-Action 的固件编译在内核 vermagic 变化时签名 kmod 索引，并把
    `<target>-7.4-<vermagic>-r1.tar.gz`（`x86_64-...` 或
@@ -41,7 +44,10 @@
 OTA 更新索引在 OpenWrt-Action 仓库（https://api.tatalvpai.vip/）；
 两个站点分开托管，两个域名互不影响。
 
-## 使用方法
+> [!IMPORTANT]
+> 旧版本文件夹永久保留，旧固件的路由器仍要靠它装包。**不要手动删除 `kmod` 分支里的内容**，同步工作流只新增或同名更新。
+
+## 📥 使用方法
 
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
@@ -52,7 +58,10 @@ apk update
 
 ZeroWrt 固件首启已预置公钥和源地址，只有其他 OpenWrt 固件才需要手动添加。
 
-## 开发
+> [!NOTE]
+> ZeroWrt 固件首启已预置公钥与源地址，上面的手动添加只适用于其他 OpenWrt 固件。
+
+## 🛠️ 开发
 
 ```sh
 bash tests/run.sh
@@ -64,6 +73,6 @@ yamllint .github/ .yamllint.yml
 
 详见 [docs/README.md](docs/README.md) 与 [AGENTS.md](AGENTS.md)。
 
-## 许可证
+## 📄 许可证
 
 MIT，见 [LICENSE](LICENSE)。
