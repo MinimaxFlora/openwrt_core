@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Signed kernel-module feed for ZeroWrt, served at https://kmod.tatalvpai.vip/
+  ZeroWrt 签名内核模块源，服务地址 https://kmod.tatalvpai.vip/
 </p>
 
 <p align="center">
@@ -13,41 +13,35 @@
 </p>
 
 <p align="center">
-  <a href="README_zh.md">简体中文</a> · <a href="README_zh_TW.md">繁體中文</a> · English · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
+  简体中文 · <a href="README_zh_TW.md">繁體中文</a> · <a href="README_en.md">English</a> · <a href="README_ja.md">日本語</a> · <a href="README_ko.md">한국어</a>
 </p>
 
-## About
+## 关于
 
-This repository publishes the signed apk kernel-module (kmod) feed for
-the ZeroWrt x86_64, mediatek_filogic, and qualcommax_ipq60xx firmware built by
-[MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action).
-The feed is two levels deep: target (`x86_64/` or
-`mediatek_filogic/`, `qualcommax_ipq60xx_6m/`, `qualcommax_ipq60xx/`), then one exact kernel version
-(`7.4~<vermagic>-r1`); modules only install on a kernel with the
-identical vermagic hash. Old kernel folders are never deleted, so
-routers on older firmware keep working.
+本仓库发布 ZeroWrt x86_64、mediatek_filogic 与 qualcommax_ipq60xx 固件的签名 apk
+内核模块（kmod）源，固件由
+[MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
+编译。源是两层结构：第一层是架构（`x86_64/`、`mediatek_filogic/` 或 `qualcommax_ipq60xx/`），
+第二层对应一个精确内核版本（`7.4~<vermagic>-r1`），只有 vermagic hash
+与固件内核完全一致才能安装。旧内核文件夹永不删除，旧固件的路由器仍可
+使用。
 
-## How it works
+## 工作方式
 
-1. A firmware build in OpenWrt-Action signs the kmod index and uploads
-   `<target>-7.4-<vermagic>-r1.tar.gz` (`x86_64-...` or
-   `mediatek_filogic-...`, `qualcommax_ipq60xx_6m-...`, `qualcommax_ipq60xx-...`) to its one fixed `kmod-snapshot` release
-   whenever the kernel vermagic changes. Old kernel archives stay in
-   that release; they are never deleted.
-2. The **Sync kmod feed** workflow here (dispatched by OpenWrt-Action
-   right after publishing, or manually) downloads every archive in
-   the release, validates each one, and accumulates the version
-   folders under their target on the `kmod` branch (adding new ones
-   or refreshing the same name, never deleting) with the public key
-   and a directory-listing site.
-3. Cloudflare Pages serves the `kmod` branch at
-   https://kmod.tatalvpai.vip/.
+1. OpenWrt-Action 的固件编译在内核 vermagic 变化时签名 kmod 索引，并把
+   `<target>-7.4-<vermagic>-r1.tar.gz`（`x86_64-...` 或
+   `mediatek_filogic-...`、`qualcommax_ipq60xx_6m-...`、`qualcommax_ipq60xx-...`）上传到它唯一固定的 `kmod-snapshot`
+   release。旧内核压缩包保留在该 release 里，永不删除。
+2. 本仓库的 **Sync kmod feed** 工作流（OpenWrt-Action 发布后立即
+   dispatch 触发，或手动触发）下载 release 里的全部压缩包、逐个校验后
+   把版本文件夹按架构累积到 `kmod` 分支（只新增或同名更新，永不删除），
+   并生成公钥与目录列表站点。
+3. Cloudflare Pages 把 `kmod` 分支发布到 https://kmod.tatalvpai.vip/。
 
-The OTA update index lives in OpenWrt-Action instead
-(https://api.tatalvpai.vip/); separate hosting keeps the two
-domains independent.
+OTA 更新索引在 OpenWrt-Action 仓库（https://api.tatalvpai.vip/）；
+两个站点分开托管，两个域名互不影响。
 
-## Usage
+## 使用方法
 
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
@@ -56,10 +50,9 @@ echo "https://kmod.tatalvpai.vip/$(. /etc/openwrt_release; echo $DISTRIB_TARGET 
 apk update
 ```
 
-ZeroWrt firmware presets the key and feed URL on first boot, so this
-is only needed on other OpenWrt builds.
+ZeroWrt 固件首启已预置公钥和源地址，只有其他 OpenWrt 固件才需要手动添加。
 
-## Development
+## 开发
 
 ```sh
 bash tests/run.sh
@@ -69,8 +62,8 @@ actionlint
 yamllint .github/ .yamllint.yml
 ```
 
-See [docs/README.md](docs/README.md) and [AGENTS.md](AGENTS.md).
+详见 [docs/README.md](docs/README.md) 与 [AGENTS.md](AGENTS.md)。
 
-## License
+## 许可证
 
-MIT, see [LICENSE](LICENSE).
+MIT，见 [LICENSE](LICENSE)。

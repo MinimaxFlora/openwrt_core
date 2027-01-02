@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="README_zh.md">简体中文</a> · <a href="README_zh_TW.md">繁體中文</a> · <a href="README.md">English</a> · 日本語 · <a href="README_ko.md">한국어</a>
+  <a href="README.md">简体中文</a> · <a href="README_zh_TW.md">繁體中文</a> · <a href="README_en.md">English</a> · 日本語 · <a href="README_ko.md">한국어</a>
 </p>
 
 ## 概要
