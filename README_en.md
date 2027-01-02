@@ -19,7 +19,7 @@
 ## ℹ️ About
 
 This repository publishes the signed apk kernel-module (kmod) feed for
-the ZeroWrt x86_64, mediatek_filogic, and qualcommax_ipq60xx firmware built by
+the ZeroWrt x86_64, mediatek_filogic, qualcommax_ipq60xx_6m, and qualcommax_ipq60xx firmware built by
 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action).
 The feed is two levels deep: target (`x86_64/` or
 `mediatek_filogic/`, `qualcommax_ipq60xx_6m/`, `qualcommax_ipq60xx/`), then one exact kernel version
@@ -58,7 +58,7 @@ domains independent.
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
 mv key-build.pem /etc/apk/keys
-echo "https://kmod.tatalvpai.vip/$(. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _)/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+echo "https://kmod.tatalvpai.vip/$(cat /etc/zerowrt-kmod-target 2>/dev/null || (. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _))/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
 apk update
 ```
 

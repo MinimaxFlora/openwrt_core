@@ -57,7 +57,7 @@ OTA 업데이트 인덱스는 OpenWrt-Action 저장소에 있습니다
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
 mv key-build.pem /etc/apk/keys
-echo "https://kmod.tatalvpai.vip/$(. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _)/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+echo "https://kmod.tatalvpai.vip/$(cat /etc/zerowrt-kmod-target 2>/dev/null || (. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _))/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
 apk update
 ```
 

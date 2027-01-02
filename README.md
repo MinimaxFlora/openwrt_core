@@ -18,7 +18,7 @@
 
 ## ℹ️ 关于
 
-本仓库发布 ZeroWrt x86_64、mediatek_filogic 与 qualcommax_ipq60xx 固件的签名 apk
+本仓库发布 ZeroWrt x86_64、mediatek_filogic、qualcommax_ipq60xx_6m 与 qualcommax_ipq60xx 固件的签名 apk
 内核模块（kmod）源，固件由
 [MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
 编译。源是两层结构：第一层是架构（`x86_64/`、`mediatek_filogic/`、`qualcommax_ipq60xx_6m/` 或 `qualcommax_ipq60xx/`），
@@ -52,7 +52,7 @@ OTA 更新索引在 OpenWrt-Action 仓库（https://api.tatalvpai.vip/）；
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
 mv key-build.pem /etc/apk/keys
-echo "https://kmod.tatalvpai.vip/$(. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _)/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+echo "https://kmod.tatalvpai.vip/$(cat /etc/zerowrt-kmod-target 2>/dev/null || (. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _))/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
 apk update
 ```
 

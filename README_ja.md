@@ -19,7 +19,7 @@
 ## ℹ️ 概要
 
 このリポジトリは、[MinimaxFlora/OpenWrt-Action](https://github.com/MinimaxFlora/OpenWrt-Action)
-がビルドする ZeroWrt x86_64、mediatek_filogic、qualcommax_ipq60xx ファームウェア向けの
+がビルドする ZeroWrt x86_64、mediatek_filogic、qualcommax_ipq60xx_6m、qualcommax_ipq60xx ファームウェア向けの
 署名済み apk
 カーネルモジュール（kmod）フィードを公開します。フィードは 2 階層で、
 1 階層目がターゲット（`x86_64/`、`mediatek_filogic/`、`qualcommax_ipq60xx_6m/`、`qualcommax_ipq60xx/`）、2 階層目が
@@ -57,7 +57,7 @@ OTA 更新インデックスは OpenWrt-Action 側にあります
 ```sh
 wget https://kmod.tatalvpai.vip/key-build.pem
 mv key-build.pem /etc/apk/keys
-echo "https://kmod.tatalvpai.vip/$(. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _)/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
+echo "https://kmod.tatalvpai.vip/$(cat /etc/zerowrt-kmod-target 2>/dev/null || (. /etc/openwrt_release; echo $DISTRIB_TARGET | tr / _))/$(awk '/^P:kernel$/{f=1} f&&/^V:/{print substr($0,3); exit}' /lib/apk/db/installed)/packages.adb" >> /etc/apk/repositories.d/customfeeds.list
 apk update
 ```
 
