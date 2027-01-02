@@ -140,12 +140,14 @@ dual_arch_fixture() {
     make_release "$releases" x86_64-7.4-fff000-r1.tar.gz "7.4~fff000-r1"
     make_release "$releases" mediatek_filogic-7.4-111aaa-r1.tar.gz "7.4~111aaa-r1"
     make_release "$releases" mediatek_filogic-7.4-def456-r1.tar.gz "7.4~def456-r1"
+    # 6m and standard share the vermagic string; only the prefix splits them.
+    make_release "$releases" qualcommax_ipq60xx_6m-7.4-222bbb-r1.tar.gz "7.4~222bbb-r1"
     make_release "$releases" qualcommax_ipq60xx-7.4-222bbb-r1.tar.gz "7.4~222bbb-r1"
     git init -q --bare "$bare"
     run_sync "$bin" "$bare" "$releases" "" "$out" || return 1
     grep -qx "changed=true" "$out" || return 1
     grep -qx "published=true" "$out" || return 1
-    grep -qx "version=x86_64/7.4~abc123-r1 x86_64/7.4~fff000-r1 mediatek_filogic/7.4~111aaa-r1 mediatek_filogic/7.4~def456-r1 qualcommax_ipq60xx/7.4~222bbb-r1" "$out" || return 1
+    grep -qx "version=x86_64/7.4~abc123-r1 x86_64/7.4~fff000-r1 mediatek_filogic/7.4~111aaa-r1 mediatek_filogic/7.4~def456-r1 qualcommax_ipq60xx_6m/7.4~222bbb-r1 qualcommax_ipq60xx/7.4~222bbb-r1" "$out" || return 1
     tree "$bare" >"$tmp_dir/dual-tree" || return 1
     grep -qx "x86_64/7.4~abc123-r1/packages.adb" "$tmp_dir/dual-tree" || return 1
     grep -qx "x86_64/7.4~fff000-r1/packages.adb" "$tmp_dir/dual-tree" || return 1
@@ -155,6 +157,8 @@ dual_arch_fixture() {
     grep -qx "index.html" "$tmp_dir/dual-tree" || return 1
     grep -qx "x86_64/index.html" "$tmp_dir/dual-tree" || return 1
     grep -qx "mediatek_filogic/index.html" "$tmp_dir/dual-tree" || return 1
+    grep -qx "qualcommax_ipq60xx_6m/7.4~222bbb-r1/packages.adb" "$tmp_dir/dual-tree" || return 1
+    grep -qx "qualcommax_ipq60xx_6m/index.html" "$tmp_dir/dual-tree" || return 1
     grep -qx "qualcommax_ipq60xx/7.4~222bbb-r1/packages.adb" "$tmp_dir/dual-tree" || return 1
     grep -qx "qualcommax_ipq60xx/index.html" "$tmp_dir/dual-tree" || return 1
     grep -qx "favicon.ico" "$tmp_dir/dual-tree" || return 1

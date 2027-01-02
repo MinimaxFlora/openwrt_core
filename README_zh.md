@@ -30,7 +30,7 @@
 
 1. OpenWrt-Action 的固件编译在内核 vermagic 变化时签名 kmod 索引，并把
    `<target>-7.4-<vermagic>-r1.tar.gz`（`x86_64-...` 或
-   `mediatek_filogic-...`、`qualcommax_ipq60xx-...`）上传到它唯一固定的 `kmod-snapshot`
+   `mediatek_filogic-...`、`qualcommax_ipq60xx_6m-...`、`qualcommax_ipq60xx-...`）上传到它唯一固定的 `kmod-snapshot`
    release。旧内核压缩包保留在该 release 里，永不删除。
 2. 本仓库的 **Sync kmod feed** 工作流（OpenWrt-Action 发布后立即
    dispatch 触发，或手动触发）下载 release 里的全部压缩包、逐个校验后

@@ -105,7 +105,7 @@ def readme_block(domain, kind):
 				<br>
 				<h2>OpenWrt 内核模块源（kmod）</h2>
 				<hr />
-				<br>第一层文件夹是架构（x86_64 / mediatek_filogic / qualcommax_ipq60xx），第二层对应一个内核版本，文件夹名即内核包版本（含 vermagic hash），只有 hash 与固件内核完全一致才能安装。旧内核版本文件夹永久保留，不会删除。<br><br>
+				<br>第一层文件夹是架构（x86_64 / mediatek_filogic / qualcommax_ipq60xx_6m / qualcommax_ipq60xx），第二层对应一个内核版本，文件夹名即内核包版本（含 vermagic hash），只有 hash 与固件内核完全一致才能安装。旧内核版本文件夹永久保留，不会删除。<br><br>
 				<br>1. 添加 apk 公钥：<br><br>
 				<div class="well code">
 					<font color="#dd4a68">wget</font> <font color="#e90">https://%s/key-build.pem</font><br><br>

@@ -17,6 +17,7 @@ OpenWrt-Action build (manual)
 kmod-snapshot release (one release, every arch and kernel version):
   x86_64-7.4-<vermagic>-r1.tar.gz
   mediatek_filogic-7.4-<vermagic>-r1.tar.gz
+  qualcommax_ipq60xx_6m-7.4-<vermagic>-r1.tar.gz
   qualcommax_ipq60xx-7.4-<vermagic>-r1.tar.gz
   ... old kernel archives stay in the release, never deleted
         |  repository_dispatch sync / manual
@@ -46,6 +47,11 @@ x86_64/
     index.json
     kmod-*.apk
 mediatek_filogic/
+  7.4~<vermagic>-r1/
+    packages.adb
+    index.json
+    kmod-*.apk
+qualcommax_ipq60xx_6m/
   7.4~<vermagic>-r1/
     packages.adb
     index.json

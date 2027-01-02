@@ -17,7 +17,7 @@ packages.
 
 Branches: `main` holds the sync machinery; `kmod` holds the
 accumulated feed site (`x86_64/<version>/` and
-`mediatek_filogic/<version>/`, `qualcommax_ipq60xx/<version>/`, old versions never deleted) and is
+`mediatek_filogic/<version>/`, `qualcommax_ipq60xx_6m/<version>/`, `qualcommax_ipq60xx/<version>/`, old versions never deleted) and is
 what Cloudflare Pages deploys. The OTA
 API site (api.tatalvpai.vip) belongs to OpenWrt-Action; the two
 sites are hosted separately.
